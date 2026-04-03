@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Credify — Gestión Inteligente de Créditos | FMCODE</title>
+<meta name="description" content="Automatizá tu financiera y controlá clientes, cuotas y cobranzas en un solo sistema moderno."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0B0B0F;
+  --bg2:#1A1A1F;
+  --bg3:#22222A;
+  --violet:#7C3AED;
+  --violet2:#6D28D9;
+  --blue:#3B82F6;
+  --blue2:#2563EB;
+  --orange:#F97316;
+  --white:#FAFAFA;
+  --gray:#A0A0B0;
+  --gray2:#60607A;
+  --border:rgba(255,255,255,0.07);
+  --font:'Inter',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:var(--font);overflow-x:hidden;line-height:1.6;-webkit-font-smoothing:antialiased}
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--violet);border-radius:2px}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1rem 3rem;
+  background:rgba(11,11,15,0);
+  transition:background .4s, backdrop-filter .4s;
+}
+nav.scrolled{
+  background:rgba(11,11,15,0.85);
+  backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo{
+  display:flex;align-items:center;gap:.7rem;
+  text-decoration:none;
+}
+.logo-c{
+  width:34px;height:34px;border-radius:9px;
+  background:linear-gradient(135deg,var(--violet),var(--blue),var(--orange));
+  display:flex;align-items:center;justify-content:center;
+  font-weight:900;font-size:1rem;color:#fff;letter-spacing:-.02em;
+  box-shadow:0 0 20px rgba(124,58,237,.4)
+}
+.logo-text{
+  font-size:1.15rem;font-weight:700;letter-spacing:-.03em;
+  color:var(--white)
+}
+.logo-text span{
+  background:linear-gradient(135deg,var(--violet),var(--blue));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text
+}
+.nav-links{display:flex;align-items:center;gap:2.5rem}
+.nav-links a{
+  color:var(--gray);text-decoration:none;font-size:.88rem;
+  font-weight:400;transition:color .2s
+}
+.nav-links a:hover{color:var(--white)}
+.nav-cta{
+  background:linear-gradient(135deg,var(--violet),var(--blue));
+  color:#fff;border:none;padding:.65rem 1.5rem;
+  border-radius:8px;font-size:.85rem;font-weight:600;
+  cursor:pointer;transition:all .25s;font-family:var(--font);
+  text-decoration:none;
+  box-shadow:0 0 20px rgba(124,58,237,.25)
+}
+.nav-cta:hover{transform:translateY(-1px);box-shadow:0 4px 25px rgba(124,58,237,.45)}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+  padding:7rem 2rem 4rem;text-align:center;
+}
+/* Animated gradient bg */
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(124,58,237,.25) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 80%, rgba(59,130,246,.1) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 30% at 20% 70%, rgba(249,115,22,.07) 0%, transparent 50%),
+    var(--bg);
+  animation:bg-shift 8s ease-in-out infinite alternate;
+}
+@keyframes bg-shift{
+  0%{filter:hue-rotate(0deg)}
+  100%{filter:hue-rotate(20deg)}
+}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+  background-size:60px 60px;
+  mask-image:radial-gradient(ellipse 80% 60% at 50% 0%, black 0%, transparent 70%);
+}
+#hero-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+
+/* Hero content */
+.hero-content{position:relative;z-index:10;max-width:820px;margin:0 auto}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:rgba(124,58,237,.12);border:1px solid rgba(124,58,237,.3);
+  padding:.35rem 1rem;border-radius:100px;
+  font-size:.75rem;font-weight:600;color:#a78bfa;
+  letter-spacing:.06em;text-transform:uppercase;
+  margin-bottom:2rem;
+  animation:fadeup .8s ease both;
+}
+.hero-tag-dot{width:6px;height:6px;border-radius:50%;background:#a78bfa;animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+.hero-title{
+  font-size:clamp(2.8rem,6vw,5rem);font-weight:900;
+  line-height:1.04;letter-spacing:-.04em;
+  margin-bottom:1.5rem;
+  animation:fadeup .8s .1s ease both;
+}
+.hero-title .gradient{
+  background:linear-gradient(135deg,#a78bfa 0%,var(--blue) 50%,var(--orange) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-sub{
+  font-size:clamp(.95rem,2vw,1.15rem);color:var(--gray);
+  max-width:540px;margin:0 auto 2.5rem;font-weight:300;
+  line-height:1.75;
+  animation:fadeup .8s .2s ease both;
+}
+.hero-btns{
+  display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;
+  margin-bottom:4rem;
+  animation:fadeup .8s .3s ease both;
+}
+.btn-grad{
+  background:linear-gradient(135deg,var(--violet),var(--blue));
+  color:#fff;border:none;padding:.9rem 2.2rem;
+  border-radius:10px;font-size:.95rem;font-weight:600;
+  cursor:pointer;transition:all .25s;font-family:var(--font);
+  text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;
+  box-shadow:0 0 30px rgba(124,58,237,.3),0 4px 15px rgba(0,0,0,.3);
+}
+.btn-grad:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 0 50px rgba(124,58,237,.5),0 8px 30px rgba(0,0,0,.3)}
+.btn-ghost{
+  background:rgba(255,255,255,.04);color:var(--white);
+  border:1px solid rgba(255,255,255,.1);
+  padding:.9rem 2.2rem;border-radius:10px;font-size:.95rem;
+  font-weight:500;cursor:pointer;transition:all .25s;
+  font-family:var(--font);text-decoration:none;
+  display:inline-flex;align-items:center;gap:.5rem;
+  backdrop-filter:blur(8px);
+}
+.btn-ghost:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);transform:translateY(-2px)}
+@keyframes fadeup{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── DASHBOARD 3D ── */
+.dashboard-3d{
+  position:relative;z-index:10;
+  width:100%;max-width:940px;margin:0 auto;
+  animation:fadeup .8s .4s ease both;
+  perspective:1200px;
+}
+.dashboard-wrapper{
+  transform:rotateX(10deg) rotateY(-2deg) scale(.96);
+  transform-style:preserve-3d;
+  transition:transform .6s cubic-bezier(.23,1,.32,1);
+  will-change:transform;
+}
+.dashboard-wrapper:hover{transform:rotateX(4deg) rotateY(0deg) scale(.98)}
+.db-outer{
+  background:linear-gradient(135deg,rgba(124,58,237,.15),rgba(59,130,246,.1));
+  border-radius:18px;padding:2px;
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,.06),
+    0 40px 80px rgba(0,0,0,.7),
+    0 0 60px rgba(124,58,237,.15),
+    0 0 120px rgba(59,130,246,.05);
+}
+.db-frame{
+  background:var(--bg2);border-radius:16px;overflow:hidden;
+}
+.db-topbar{
+  height:42px;background:rgba(11,11,15,.8);
+  display:flex;align-items:center;padding:0 1.2rem;gap:.5rem;
+  border-bottom:1px solid var(--border);
+  backdrop-filter:blur(10px);
+}
+.db-dot{width:10px;height:10px;border-radius:50%}
+.db-dot:nth-child(1){background:#ff5f57}
+.db-dot:nth-child(2){background:#ffbd2e}
+.db-dot:nth-child(3){background:#28ca41}
+.db-url{
+  flex:1;background:rgba(255,255,255,.04);border-radius:6px;
+  height:22px;margin:0 1rem;padding:0 .8rem;
+  font-size:.68rem;color:var(--gray2);
+  display:flex;align-items:center;
+  border:1px solid var(--border);
+}
+.db-body{display:grid;grid-template-columns:200px 1fr;min-height:380px}
+.db-sidebar{
+  background:rgba(11,11,15,.5);
+  border-right:1px solid var(--border);
+  padding:1.2rem;
+}
+.db-sidebar-logo{
+  height:30px;border-radius:7px;
+  background:linear-gradient(135deg,var(--violet),var(--blue));
+  margin-bottom:1.5rem;opacity:.85;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.7rem;font-weight:700;color:#fff;letter-spacing:.04em;
+}
+.db-nav-item{
+  height:30px;border-radius:7px;margin-bottom:.4rem;
+  display:flex;align-items:center;padding:0 .8rem;
+  font-size:.7rem;font-weight:500;color:var(--gray2);
+  gap:.5rem;transition:all .2s;cursor:pointer;
+}
+.db-nav-item.active{
+  background:rgba(124,58,237,.15);
+  border:1px solid rgba(124,58,237,.2);
+  color:#a78bfa;
+}
+.db-nav-item svg{width:12px;height:12px;opacity:.6}
+.db-nav-item.active svg{opacity:1}
+.db-main{padding:1.2rem;display:flex;flex-direction:column;gap:.8rem}
+.db-header-row{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:.2rem;
+}
+.db-page-title{font-size:.8rem;font-weight:700;color:var(--white);letter-spacing:-.01em}
+.db-add-btn{
+  height:22px;padding:0 .8rem;border-radius:5px;
+  background:linear-gradient(135deg,var(--violet),var(--blue));
+  font-size:.6rem;font-weight:600;color:#fff;border:none;cursor:pointer;
+}
+.db-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem}
+.db-metric{
+  background:rgba(255,255,255,.03);border-radius:8px;padding:.7rem;
+  border:1px solid var(--border);
+}
+.db-metric-label{font-size:.55rem;color:var(--gray2);font-weight:500;margin-bottom:.3rem;letter-spacing:.04em;text-transform:uppercase}
+.db-metric-val{font-size:.95rem;font-weight:800;letter-spacing:-.02em}
+.db-metric:nth-child(1) .db-metric-val{color:#a78bfa}
+.db-metric:nth-child(2) .db-metric-val{color:#60a5fa}
+.db-metric:nth-child(3) .db-metric-val{color:#34d399}
+.db-metric:nth-child(4) .db-metric-val{color:#fb923c}
+.db-metric-change{font-size:.55rem;color:var(--gray2);margin-top:.2rem}
+.db-content-row{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;flex:1}
+.db-table{
+  background:rgba(255,255,255,.02);border-radius:8px;
+  border:1px solid var(--border);overflow:hidden;
+}
+.db-table-header{
+  padding:.5rem .8rem;border-bottom:1px solid var(--border);
+  font-size:.6rem;font-weight:700;color:var(--gray2);
+  letter-spacing:.05em;text-transform:uppercase;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.db-tr{
+  display:flex;align-items:center;gap:.4rem;
+  padding:.45rem .8rem;border-bottom:1px solid rgba(255,255,255,.02);
+  transition:background .15s;
+}
+.db-tr:hover{background:rgba(255,255,255,.02)}
+.db-tr:last-child{border-bottom:none}
+.db-avatar{
+  width:20px;height:20px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.55rem;font-weight:700;color:#fff;flex-shrink:0;
+}
+.db-cell-name{font-size:.62rem;font-weight:500;color:var(--white);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.db-cell-amount{font-size:.62rem;font-weight:700;color:#60a5fa;white-space:nowrap}
+.db-badge{
+  font-size:.5rem;font-weight:600;padding:.15rem .45rem;border-radius:20px;
+  white-space:nowrap;
+}
+.badge-active{background:rgba(52,211,153,.15);color:#34d399;border:1px solid rgba(52,211,153,.2)}
+.badge-mora{background:rgba(251,146,60,.15);color:#fb923c;border:1px solid rgba(251,146,60,.2)}
+.badge-paid{background:rgba(96,165,250,.15);color:#60a5fa;border:1px solid rgba(96,165,250,.2)}
+.db-chart{
+  background:rgba(255,255,255,.02);border-radius:8px;
+  border:1px solid var(--border);padding:.6rem .8rem;
+  display:flex;flex-direction:column;
+}
+.db-chart-title{font-size:.6rem;font-weight:700;color:var(--gray2);letter-spacing:.05em;text-transform:uppercase;margin-bottom:.5rem}
+.db-bars{display:flex;align-items:flex-end;gap:.25rem;flex:1;padding-bottom:.4rem}
+.db-bar-w{display:flex;flex-direction:column;align-items:center;flex:1;gap:.2rem}
+.db-bar{
+  width:100%;border-radius:3px 3px 0 0;
+  transition:height .3s ease;
+  background:linear-gradient(180deg,rgba(124,58,237,.7),rgba(59,130,246,.4));
+}
+.db-bar-lbl{font-size:.45rem;color:var(--gray2)}
+
+/* Animated cursor in dashboard */
+.db-cursor{
+  position:absolute;width:14px;height:14px;
+  border-radius:50%;background:rgba(124,58,237,.8);
+  pointer-events:none;z-index:50;
+  box-shadow:0 0 10px rgba(124,58,237,.6);
+  transition:all .4s cubic-bezier(.23,1,.32,1);
+}
+.db-highlight{
+  position:absolute;inset:0;border-radius:7px;
+  background:rgba(124,58,237,.08);border:1px solid rgba(124,58,237,.3);
+  opacity:0;transition:opacity .3s;pointer-events:none;
+}
+
+/* ── SECTION BASE ── */
+section{padding:7rem 2rem}
+.container{max-width:1100px;margin:0 auto}
+.sec-tag{
+  display:inline-block;font-size:.72rem;font-weight:600;
+  letter-spacing:.12em;color:#a78bfa;text-transform:uppercase;
+  margin-bottom:1rem;
+}
+.sec-title{
+  font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:800;
+  letter-spacing:-.035em;line-height:1.1;margin-bottom:1.2rem;
+}
+.sec-sub{
+  color:var(--gray);font-size:1rem;font-weight:300;
+  max-width:500px;line-height:1.75;
+}
+
+/* ── PROBLEM ── */
+.problem{background:linear-gradient(180deg,var(--bg),var(--bg2))}
+.problem-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:4rem;
+  align-items:start;margin-top:4rem;
+}
+.problem-col-title{
+  font-size:.7rem;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;margin-bottom:1.5rem;
+  display:flex;align-items:center;gap:.6rem;
+}
+.pcol-red{color:#f87171}
+.pcol-green{color:#34d399}
+.pitem{
+  display:flex;gap:.9rem;padding:1rem 1.1rem;
+  border-radius:10px;margin-bottom:.7rem;
+  border:1px solid transparent;transition:all .3s;
+}
+.pitem-pain{background:rgba(248,113,113,.04);border-color:rgba(248,113,113,.08)}
+.pitem-pain:hover{background:rgba(248,113,113,.07);border-color:rgba(248,113,113,.18)}
+.pitem-sol{background:rgba(52,211,153,.04);border-color:rgba(52,211,153,.08)}
+.pitem-sol:hover{background:rgba(52,211,153,.07);border-color:rgba(52,211,153,.18)}
+.pitem-icon{font-size:1.2rem;line-height:1;margin-top:.1rem;min-width:1.5rem}
+.pitem-text{font-size:.9rem;color:var(--gray2);line-height:1.55}
+.pitem-text strong{color:var(--white);font-weight:500}
+
+/* ── FEATURES ── */
+.features{background:var(--bg)}
+.feat-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:1.2rem;margin-top:3rem;
+}
+.feat-card{
+  background:var(--bg2);border-radius:14px;
+  padding:1.6rem;border:1px solid var(--border);
+  transition:all .3s;position:relative;overflow:hidden;cursor:default;
+}
+.feat-card::after{
+  content:'';position:absolute;inset:0;border-radius:14px;
+  background:linear-gradient(135deg,rgba(124,58,237,.07),rgba(59,130,246,.04));
+  opacity:0;transition:opacity .3s;
+}
+.feat-card:hover{
+  border-color:rgba(124,58,237,.3);transform:translateY(-4px);
+  box-shadow:0 20px 40px rgba(0,0,0,.4),0 0 0 1px rgba(124,58,237,.15);
+}
+.feat-card:hover::after{opacity:1}
+.feat-icon{
+  width:42px;height:42px;border-radius:10px;margin-bottom:1.1rem;
+  background:rgba(124,58,237,.12);border:1px solid rgba(124,58,237,.2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.2rem;position:relative;z-index:1;
+}
+.feat-title{
+  font-size:.95rem;font-weight:700;margin-bottom:.5rem;
+  letter-spacing:-.01em;position:relative;z-index:1;
+}
+.feat-desc{font-size:.83rem;color:var(--gray);line-height:1.6;font-weight:300;position:relative;z-index:1}
+
+/* ── DEMO SLIDER ── */
+.demo{background:var(--bg2);overflow:hidden}
+.demo-scroll{
+  display:flex;gap:1.5rem;margin-top:3rem;
+  animation:demo-slide 25s linear infinite;
+  width:max-content;
+}
+.demo-scroll:hover{animation-play-state:paused}
+@keyframes demo-slide{
+  0%{transform:translateX(0)}
+  100%{transform:translateX(-50%)}
+}
+.demo-slide-wrap{
+  position:relative;overflow:hidden;
+}
+.demo-slide-wrap::before,.demo-slide-wrap::after{
+  content:'';position:absolute;top:0;bottom:0;z-index:10;width:120px;pointer-events:none;
+}
+.demo-slide-wrap::before{left:0;background:linear-gradient(to right,var(--bg2),transparent)}
+.demo-slide-wrap::after{right:0;background:linear-gradient(to left,var(--bg2),transparent)}
+.demo-card{
+  width:300px;flex-shrink:0;background:var(--bg);border-radius:12px;
+  overflow:hidden;border:1px solid var(--border);
+  box-shadow:0 10px 30px rgba(0,0,0,.4);
+}
+.demo-topbar{
+  height:32px;background:rgba(26,26,31,.9);
+  display:flex;align-items:center;padding:0 .8rem;gap:.35rem;
+  border-bottom:1px solid var(--border);
+}
+.demo-dot{width:8px;height:8px;border-radius:50%}
+.demo-dot:nth-child(1){background:rgba(255,95,87,.7)}
+.demo-dot:nth-child(2){background:rgba(255,189,46,.7)}
+.demo-dot:nth-child(3){background:rgba(40,202,66,.7)}
+.demo-lbl{margin-left:.5rem;font-size:.62rem;color:var(--gray2)}
+.demo-screen{height:190px;padding:1rem;overflow:hidden}
+
+/* Screen Login */
+.s-login{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:.6rem}
+.sl-logo{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--violet),var(--blue))}
+.sl-t{height:9px;width:90px;background:rgba(255,255,255,.15);border-radius:3px}
+.sl-f{height:26px;width:170px;background:rgba(255,255,255,.05);border-radius:6px;border:1px solid var(--border)}
+.sl-btn{height:26px;width:110px;border-radius:6px;background:linear-gradient(135deg,var(--violet),var(--blue));opacity:.8}
+
+/* Screen Dashboard */
+.s-dash{display:flex;flex-direction:column;gap:.5rem;height:100%}
+.sd-row{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem}
+.sd-m{height:38px;background:rgba(255,255,255,.03);border-radius:6px;border:1px solid var(--border)}
+.sd-m:nth-child(1){border-color:rgba(124,58,237,.2)}
+.sd-m:nth-child(2){border-color:rgba(59,130,246,.2)}
+.sd-m:nth-child(3){border-color:rgba(52,211,153,.2)}
+.sd-c{flex:1;background:rgba(255,255,255,.02);border-radius:6px;border:1px solid var(--border);display:flex;align-items:flex-end;gap:.2rem;padding:.4rem .4rem 0}
+.sd-cb{border-radius:2px 2px 0 0;flex:1;background:linear-gradient(180deg,rgba(124,58,237,.6),rgba(59,130,246,.3))}
+
+/* Screen Clients */
+.s-clients{display:flex;flex-direction:column;gap:.4rem;height:100%}
+.sc-h{height:18px;background:rgba(255,255,255,.03);border-radius:4px;border:1px solid var(--border)}
+.sc-r{display:flex;align-items:center;gap:.4rem;padding:.3rem 0}
+.sc-av{width:18px;height:18px;border-radius:50%;flex-shrink:0}
+.sc-n{height:7px;border-radius:3px;background:rgba(255,255,255,.1);flex:1}
+.sc-b{height:14px;width:36px;border-radius:10px}
+
+/* Screen Credits */
+.s-credits{display:flex;flex-direction:column;gap:.4rem;height:100%}
+.sc-item{
+  background:rgba(255,255,255,.02);border-radius:6px;padding:.5rem .6rem;
+  border:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;
+}
+.sci-l{display:flex;flex-direction:column;gap:.2rem}
+.sci-n{height:7px;border-radius:3px;background:rgba(255,255,255,.12)}
+.sci-a{height:6px;width:40px;border-radius:3px}
+
+/* ── BENEFITS ── */
+.benefits{background:var(--bg)}
+.ben-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;margin-top:3rem}
+.ben-card{
+  background:var(--bg2);border-radius:14px;padding:2rem;
+  border:1px solid var(--border);
+  display:flex;align-items:flex-start;gap:1.5rem;transition:all .3s;
+}
+.ben-card:hover{border-color:rgba(124,58,237,.2);transform:translateY(-2px)}
+.ben-num{
+  font-size:2.8rem;font-weight:900;letter-spacing:-.05em;
+  background:linear-gradient(135deg,rgba(124,58,237,.3),rgba(59,130,246,.2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  line-height:1;min-width:54px;
+}
+.ben-title{font-size:1rem;font-weight:700;margin-bottom:.4rem;letter-spacing:-.01em}
+.ben-desc{font-size:.85rem;color:var(--gray);line-height:1.6;font-weight:300}
+
+/* ── AUTHORITY ── */
+.authority{
+  background:linear-gradient(135deg,var(--bg2),var(--bg));
+  position:relative;overflow:hidden;
+}
+.authority::before{
+  content:'';position:absolute;
+  top:-200px;left:50%;transform:translateX(-50%);
+  width:700px;height:700px;border-radius:50%;
+  background:radial-gradient(circle,rgba(124,58,237,.08),transparent 60%);
+  pointer-events:none;
+}
+.auth-inner{
+  text-align:center;position:relative;z-index:1;
+  max-width:680px;margin:0 auto;
+}
+.auth-logo{
+  width:64px;height:64px;border-radius:16px;margin:0 auto 2rem;
+  background:linear-gradient(135deg,var(--violet),var(--blue),var(--orange));
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.8rem;font-weight:900;color:#fff;
+  box-shadow:0 0 40px rgba(124,58,237,.4);
+}
+.auth-quote{
+  font-size:clamp(1.2rem,2.5vw,1.6rem);font-weight:600;
+  line-height:1.45;letter-spacing:-.02em;
+  margin-bottom:2rem;color:var(--white);
+}
+.auth-by{
+  display:inline-flex;align-items:center;gap:.8rem;
+  background:rgba(255,255,255,.04);border:1px solid var(--border);
+  padding:.6rem 1.2rem;border-radius:100px;
+}
+.auth-by-name{font-size:.85rem;font-weight:700;color:var(--white)}
+.auth-by-role{font-size:.75rem;color:var(--gray)}
+.auth-stats{
+  display:flex;justify-content:center;gap:5rem;
+  margin-top:4rem;padding-top:4rem;border-top:1px solid var(--border);
+}
+.auth-stat-n{
+  font-size:2.8rem;font-weight:900;letter-spacing:-.04em;
+  background:linear-gradient(135deg,#a78bfa,var(--blue));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.auth-stat-l{font-size:.78rem;color:var(--gray);margin-top:.3rem}
+
+/* ── PRICING ── */
+.pricing{background:var(--bg)}
+.price-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
+  gap:1.5rem;margin-top:3rem;max-width:900px;margin-left:auto;margin-right:auto;
+}
+.price-card{
+  background:var(--bg2);border-radius:16px;padding:2.2rem;
+  border:1px solid var(--border);position:relative;transition:all .3s;
+}
+.price-card.hot{
+  background:linear-gradient(135deg,rgba(124,58,237,.07),var(--bg2));
+  border-color:rgba(124,58,237,.35);
+  box-shadow:0 0 40px rgba(124,58,237,.1),0 20px 50px rgba(0,0,0,.3);
+}
+.price-hot-badge{
+  position:absolute;top:-11px;left:50%;transform:translateX(-50%);
+  background:linear-gradient(135deg,var(--violet),var(--blue));
+  color:#fff;padding:.3rem 1.1rem;border-radius:100px;
+  font-size:.7rem;font-weight:700;letter-spacing:.04em;
+  white-space:nowrap;
+}
+.price-plan-name{
+  font-size:.72rem;font-weight:700;letter-spacing:.1em;
+  color:var(--gray);text-transform:uppercase;margin-bottom:1rem;
+}
+.price-amount{
+  font-size:2.5rem;font-weight:900;letter-spacing:-.04em;margin-bottom:.3rem;
+}
+.price-amount small{font-size:.9rem;color:var(--gray);font-weight:400}
+.price-tagline{font-size:.83rem;color:var(--gray);margin-bottom:2rem;line-height:1.5}
+.price-feats{list-style:none;display:flex;flex-direction:column;gap:.7rem;margin-bottom:2rem}
+.price-feats li{
+  font-size:.85rem;color:var(--gray2);
+  display:flex;align-items:flex-start;gap:.6rem;line-height:1.4;
+}
+.price-feats li::before{content:'✓';color:#a78bfa;font-weight:700;min-width:14px}
+.price-btn-outline{
+  width:100%;padding:.85rem;border-radius:9px;
+  background:transparent;color:var(--white);
+  border:1px solid rgba(255,255,255,.12);
+  font-size:.88rem;font-weight:600;cursor:pointer;
+  font-family:var(--font);transition:all .2s;text-decoration:none;
+  display:block;text-align:center;
+}
+.price-btn-outline:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.25)}
+.price-btn-grad{
+  width:100%;padding:.85rem;border-radius:9px;
+  background:linear-gradient(135deg,var(--violet),var(--blue));
+  color:#fff;border:none;font-size:.88rem;font-weight:600;
+  cursor:pointer;font-family:var(--font);transition:all .25s;
+  text-decoration:none;display:block;text-align:center;
+  box-shadow:0 4px 20px rgba(124,58,237,.3);
+}
+.price-btn-grad:hover{transform:translateY(-1px);box-shadow:0 8px 30px rgba(124,58,237,.5)}
+
+/* ── CTA FINAL ── */
+.cta-final{
+  background:linear-gradient(135deg,rgba(124,58,237,.1),rgba(59,130,246,.05)),var(--bg2);
+  position:relative;overflow:hidden;
+}
+.cta-final::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 60% at 50% 100%,rgba(124,58,237,.12),transparent);
+}
+.cta-inner{text-align:center;position:relative;z-index:1;max-width:640px;margin:0 auto}
+.cta-inner .sec-sub{margin:0 auto 2.5rem}
+.cta-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn-wa{
+  background:#25d366;color:#fff;border:none;
+  padding:.9rem 2rem;border-radius:10px;font-size:.95rem;font-weight:600;
+  cursor:pointer;font-family:var(--font);text-decoration:none;
+  display:inline-flex;align-items:center;gap:.6rem;transition:all .25s;
+  box-shadow:0 4px 20px rgba(37,211,102,.25);
+}
+.btn-wa:hover{transform:translateY(-2px);background:#1db954;box-shadow:0 8px 30px rgba(37,211,102,.4)}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--bg);border-top:1px solid var(--border);
+  padding:2.5rem 3rem;
+}
+.footer-inner{
+  max-width:1100px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;
+}
+.footer-brand{display:flex;align-items:center;gap:.6rem}
+.footer-copy{font-size:.78rem;color:var(--gray2)}
+.footer-links{display:flex;gap:1.5rem}
+.footer-links a{font-size:.78rem;color:var(--gray2);text-decoration:none;transition:color .2s}
+.footer-links a:hover{color:var(--white)}
+
+/* ── WA FLOAT ── */
+.wa-float{
+  position:fixed;bottom:2rem;right:2rem;z-index:1000;
+  width:52px;height:52px;border-radius:50%;background:#25d366;
+  display:flex;align-items:center;justify-content:center;
+  text-decoration:none;
+  box-shadow:0 4px 20px rgba(37,211,102,.4);
+  animation:wa-float 3s ease-in-out infinite;
+}
+.wa-float:hover{transform:scale(1.1)!important;animation:none;box-shadow:0 8px 30px rgba(37,211,102,.5)}
+.wa-float svg{width:26px;height:26px;fill:#fff}
+@keyframes wa-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+
+/* ── REVEAL ── */
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.rd1{transition-delay:.1s}.rd2{transition-delay:.2s}.rd3{transition-delay:.3s}
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+  nav{padding:1rem 1.5rem}
+  .nav-links{display:none}
+  section{padding:5rem 1.5rem}
+  .problem-grid,.ben-grid{grid-template-columns:1fr}
+  .auth-stats{gap:2.5rem;flex-wrap:wrap}
+  .db-body{grid-template-columns:1fr}
+  .db-sidebar{display:none}
+  .db-metrics{grid-template-columns:repeat(2,1fr)}
+  .db-content-row{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">
+    <img src="logo.jpg" alt="Credify" style="width:34px;height:34px;border-radius:9px;object-fit:cover;box-shadow:0 0 20px rgba(124,58,237,.4)"/>
+    <span class="logo-text">Credi<span>fy</span></span>
+  </a>
+  <div class="nav-links">
+    <a href="#features">Funcionalidades</a>
+    <a href="#demo">Demo</a>
+    <a href="#pricing">Precios</a>
+    <a href="#contact">Contacto</a>
+  </div>
+  <a href="https://wa.me/5491127056803?text=Hola!%20Quiero%20info%20sobre%20Credify" target="_blank" class="nav-cta">Consultar →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <canvas id="hero-canvas"></canvas>
+
+  <div class="hero-content">
+    <div class="hero-tag">
+      <span class="hero-tag-dot"></span>
+      Plataforma fintech en producción
+    </div>
+
+    <h1 class="hero-title">
+      <span class="gradient">Gestión Inteligente</span><br/>de Créditos
+    </h1>
+
+    <p class="hero-sub">
+      Automatizá tu financiera y controlá clientes, cuotas y cobranzas en un solo sistema moderno
+    </p>
+
+    <div class="hero-btns">
+      <a href="#demo" class="btn-grad">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5,3 19,12 5,21"/></svg>
+        Ver Demo
+      </a>
+      <a href="https://wa.me/5491127056803?text=Hola!%20Quiero%20una%20demo%20de%20Credify" target="_blank" class="btn-ghost">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.93 0C5.354 0 0 5.354 0 11.93c0 2.098.547 4.12 1.588 5.89L.057 23.985l6.289-1.649A11.87 11.87 0 0011.93 23.86c6.576 0 11.93-5.354 11.93-11.93S18.506 0 11.93 0zm0 21.799a9.872 9.872 0 01-5.032-1.376l-.361-.214-3.733.979.996-3.648-.235-.375A9.836 9.836 0 012.13 11.93c0-5.406 4.394-9.8 9.8-9.8s9.8 4.394 9.8 9.8-4.394 9.869-9.8 9.869z"/></svg>
+        WhatsApp
+      </a>
+    </div>
+  </div>
+
+  <!-- DASHBOARD 3D -->
+  <div class="dashboard-3d">
+    <div class="dashboard-wrapper" id="dbWrapper">
+      <div class="db-outer">
+        <div class="db-frame">
+          <div class="db-topbar">
+            <div class="db-dot"></div>
+            <div class="db-dot"></div>
+            <div class="db-dot"></div>
+            <div class="db-url">app.credify.fmcode.com.ar — Dashboard</div>
+          </div>
+          <div class="db-body">
+            <div class="db-sidebar">
+              <div class="db-sidebar-logo">CREDIFY</div>
+              <div class="db-nav-item active">
+                <svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="2" width="9" height="9" rx="1"/><rect x="13" y="2" width="9" height="9" rx="1"/><rect x="2" y="13" width="9" height="9" rx="1"/><rect x="13" y="13" width="9" height="9" rx="1"/></svg>
+                Dashboard
+              </div>
+              <div class="db-nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+                Clientes
+              </div>
+              <div class="db-nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+                Créditos
+              </div>
+              <div class="db-nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+                Cobranza
+              </div>
+              <div class="db-nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h18v18H3z M8 12l3 3 5-5"/></svg>
+                Mora
+              </div>
+              <div class="db-nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+                Reportes
+              </div>
+            </div>
+            <div class="db-main">
+              <div class="db-header-row">
+                <span class="db-page-title">Panel principal</span>
+                <button class="db-add-btn">+ Nuevo crédito</button>
+              </div>
+              <div class="db-metrics">
+                <div class="db-metric">
+                  <div class="db-metric-label">Créditos activos</div>
+                  <div class="db-metric-val" id="m1">248</div>
+                  <div class="db-metric-change">↑ 12% este mes</div>
+                </div>
+                <div class="db-metric">
+                  <div class="db-metric-label">Cobrado hoy</div>
+                  <div class="db-metric-val" id="m2">$184.500</div>
+                  <div class="db-metric-change">↑ 8% vs ayer</div>
+                </div>
+                <div class="db-metric">
+                  <div class="db-metric-label">Cartera total</div>
+                  <div class="db-metric-val" id="m3">$4.2M</div>
+                  <div class="db-metric-change">↑ 3% este mes</div>
+                </div>
+                <div class="db-metric">
+                  <div class="db-metric-label">En mora</div>
+                  <div class="db-metric-val" id="m4">14</div>
+                  <div class="db-metric-change">↓ 2 vs ayer</div>
+                </div>
+              </div>
+              <div class="db-content-row">
+                <div class="db-table">
+                  <div class="db-table-header">
+                    <span>Últimos pagos</span>
+                    <span style="color:var(--violet);font-size:.55rem;cursor:pointer">Ver todos →</span>
+                  </div>
+                  <div class="db-tr">
+                    <div class="db-avatar" style="background:linear-gradient(135deg,#7c3aed,#3b82f6)">MR</div>
+                    <span class="db-cell-name">Martínez, Roberto</span>
+                    <span class="db-cell-amount">$12.500</span>
+                    <span class="db-badge badge-paid">Pagado</span>
+                  </div>
+                  <div class="db-tr">
+                    <div class="db-avatar" style="background:linear-gradient(135deg,#059669,#10b981)">SL</div>
+                    <span class="db-cell-name">Sánchez, Laura</span>
+                    <span class="db-cell-amount">$8.200</span>
+                    <span class="db-badge badge-active">Activo</span>
+                  </div>
+                  <div class="db-tr">
+                    <div class="db-avatar" style="background:linear-gradient(135deg,#d97706,#f59e0b)">GP</div>
+                    <span class="db-cell-name">González, Pablo</span>
+                    <span class="db-cell-amount">$15.000</span>
+                    <span class="db-badge badge-mora">Mora</span>
+                  </div>
+                  <div class="db-tr">
+                    <div class="db-avatar" style="background:linear-gradient(135deg,#be185d,#ec4899)">FT</div>
+                    <span class="db-cell-name">Fernández, Ana</span>
+                    <span class="db-cell-amount">$9.750</span>
+                    <span class="db-badge badge-paid">Pagado</span>
+                  </div>
+                </div>
+                <div class="db-chart">
+                  <div class="db-chart-title">Cobranza — últimos 7 días</div>
+                  <div class="db-bars" id="dbBars">
+                    <div class="db-bar-w"><div class="db-bar" style="height:45%"></div><span class="db-bar-lbl">Lun</span></div>
+                    <div class="db-bar-w"><div class="db-bar" style="height:60%"></div><span class="db-bar-lbl">Mar</span></div>
+                    <div class="db-bar-w"><div class="db-bar" style="height:40%"></div><span class="db-bar-lbl">Mié</span></div>
+                    <div class="db-bar-w"><div class="db-bar" style="height:75%"></div><span class="db-bar-lbl">Jue</span></div>
+                    <div class="db-bar-w"><div class="db-bar" style="height:55%"></div><span class="db-bar-lbl">Vie</span></div>
+                    <div class="db-bar-w"><div class="db-bar" style="height:88%"></div><span class="db-bar-lbl">Sáb</span></div>
+                    <div class="db-bar-w"><div class="db-bar" style="height:70%"></div><span class="db-bar-lbl">Dom</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM / SOLUTION -->
+<section class="problem" id="problem">
+  <div class="container">
+    <div class="reveal" style="text-align:center;max-width:600px;margin:0 auto">
+      <span class="sec-tag">El problema</span>
+      <h2 class="sec-title">¿Así gestionás tu financiera hoy?</h2>
+      <p class="sec-sub" style="margin:0 auto">El método manual cuesta tiempo, dinero y clientes.</p>
+    </div>
+    <div class="problem-grid">
+      <div class="reveal">
+        <p class="problem-col-title"><span style="font-size:1rem">❌</span> <span class="pcol-red">Sin Credify</span></p>
+        <div class="pitem pitem-pain"><span class="pitem-icon">📊</span><p class="pitem-text"><strong>Excel desbordado</strong> — planillas que nadie entiende y se rompen solas con cada error humano</p></div>
+        <div class="pitem pitem-pain"><span class="pitem-icon">🔍</span><p class="pitem-text"><strong>Sin visibilidad</strong> — no sabés en tiempo real quién te debe ni cuánto vas a cobrar esta semana</p></div>
+        <div class="pitem pitem-pain"><span class="pitem-icon">⏰</span><p class="pitem-text"><strong>Horas perdidas</strong> — calculando intereses y punitorios a mano, propenso a errores costosos</p></div>
+        <div class="pitem pitem-pain"><span class="pitem-icon">📵</span><p class="pitem-text"><strong>Cobros perdidos</strong> — sin alertas de vencimiento, los clientes se atrasan y vos no te enterás</p></div>
+      </div>
+      <div class="reveal rd2">
+        <p class="problem-col-title"><span style="font-size:1rem">✅</span> <span class="pcol-green">Con Credify</span></p>
+        <div class="pitem pitem-sol"><span class="pitem-icon">🎯</span><p class="pitem-text"><strong>Control total</strong> — dashboard con métricas en tiempo real de toda tu cartera de créditos</p></div>
+        <div class="pitem pitem-sol"><span class="pitem-icon">🤖</span><p class="pitem-text"><strong>Cálculo automático</strong> — intereses, punitorios y planes de pago sin un solo error manual</p></div>
+        <div class="pitem pitem-sol"><span class="pitem-icon">📱</span><p class="pitem-text"><strong>Acceso desde donde estés</strong> — sistema web responsive en celular, tablet y computadora</p></div>
+        <div class="pitem pitem-sol"><span class="pitem-icon">📈</span><p class="pitem-text"><strong>Reportes instantáneos</strong> — 6 reportes completos para tomar decisiones con datos reales</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div class="container">
+    <div class="reveal">
+      <span class="sec-tag">Funcionalidades</span>
+      <h2 class="sec-title">Todo lo que necesitás en un solo lugar</h2>
+      <p class="sec-sub">Módulos completos, integrados y listos desde el primer día.</p>
+    </div>
+    <div class="feat-grid">
+      <div class="feat-card reveal"><div class="feat-icon">👥</div><h3 class="feat-title">Gestión de Clientes</h3><p class="feat-desc">Alta completa con datos personales, laborales y referencias. Historial de créditos por cliente.</p></div>
+      <div class="feat-card reveal rd1"><div class="feat-icon">💳</div><h3 class="feat-title">Creación de Créditos</h3><p class="feat-desc">Plan de pagos automático. Sistema francés, alemán o interés directo. Redondeo de cuotas.</p></div>
+      <div class="feat-card reveal rd2"><div class="feat-icon">📅</div><h3 class="feat-title">Control de Cuotas</h3><p class="feat-desc">Estado en tiempo real de cada cuota: pendiente, vencida, pagada o con pago parcial.</p></div>
+      <div class="feat-card reveal"><div class="feat-icon">🧮</div><h3 class="feat-title">Intereses y Punitorios</h3><p class="feat-desc">Cálculo automático según tasa configurada. Punitorios por días de atraso sin intervención manual.</p></div>
+      <div class="feat-card reveal rd1"><div class="feat-icon">💰</div><h3 class="feat-title">Registro de Pagos</h3><p class="feat-desc">Múltiples medios de pago. Caja del día con cierre. Anulación de pagos con auditoría completa.</p></div>
+      <div class="feat-card reveal rd2"><div class="feat-icon">⚠️</div><h3 class="feat-title">Gestión de Mora</h3><p class="feat-desc">Cartera en mora por tramos de días. CRM para registrar gestiones y promesas de pago.</p></div>
+      <div class="feat-card reveal"><div class="feat-icon">🏛️</div><h3 class="feat-title">Panel Administrativo</h3><p class="feat-desc">Dashboard con 7 métricas en tiempo real. Control de caja diaria y cobranzas del día.</p></div>
+      <div class="feat-card reveal rd1"><div class="feat-icon">📊</div><h3 class="feat-title">Reportes Avanzados</h3><p class="feat-desc">Cobranza, cartera, mora, vencimientos, créditos otorgados y clientes nuevos por período.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- DEMO -->
+<section class="demo" id="demo">
+  <div class="container">
+    <div class="reveal" style="text-align:center;max-width:580px;margin:0 auto">
+      <span class="sec-tag">Demo del sistema</span>
+      <h2 class="sec-title">Así se ve Credify por dentro</h2>
+      <p class="sec-sub" style="margin:0 auto">Una interfaz moderna, limpia y pensada para el uso real.</p>
+    </div>
+  </div>
+  <div class="demo-slide-wrap" style="margin-top:3rem">
+    <div class="demo-scroll" id="demoScroll">
+      <div class="demo-card">
+        <div class="demo-topbar"><div class="demo-dot"></div><div class="demo-dot"></div><div class="demo-dot"></div><span class="demo-lbl">Login</span></div>
+        <div class="demo-screen"><div class="s-login"><div class="sl-logo"></div><div class="sl-t"></div><div class="sl-f"></div><div class="sl-f"></div><div class="sl-btn"></div></div></div>
+      </div>
+      <div class="demo-card">
+        <div class="demo-topbar"><div class="demo-dot"></div><div class="demo-dot"></div><div class="demo-dot"></div><span class="demo-lbl">Dashboard</span></div>
+        <div class="demo-screen"><div class="s-dash"><div class="sd-row"><div class="sd-m"></div><div class="sd-m"></div><div class="sd-m"></div></div><div class="sd-c"><div class="sd-cb" style="height:45%"></div><div class="sd-cb" style="height:65%"></div><div class="sd-cb" style="height:50%"></div><div class="sd-cb" style="height:85%"></div><div class="sd-cb" style="height:60%"></div></div></div></div>
+      </div>
+      <div class="demo-card">
+        <div class="demo-topbar"><div class="demo-dot"></div><div class="demo-dot"></div><div class="demo-dot"></div><span class="demo-lbl">Clientes</span></div>
+        <div class="demo-screen"><div class="s-clients"><div class="sc-h"></div><div class="sc-r"><div class="sc-av" style="background:linear-gradient(135deg,#7c3aed,#3b82f6)"></div><div class="sc-n"></div><div class="sc-b badge-active"></div></div><div class="sc-r"><div class="sc-av" style="background:linear-gradient(135deg,#059669,#10b981)"></div><div class="sc-n" style="width:70%"></div><div class="sc-b badge-paid"></div></div><div class="sc-r"><div class="sc-av" style="background:linear-gradient(135deg,#d97706,#f59e0b)"></div><div class="sc-n" style="width:85%"></div><div class="sc-b badge-mora"></div></div></div></div>
+      </div>
+      <div class="demo-card">
+        <div class="demo-topbar"><div class="demo-dot"></div><div class="demo-dot"></div><div class="demo-dot"></div><span class="demo-lbl">Créditos</span></div>
+        <div class="demo-screen"><div class="s-credits"><div class="sc-item"><div class="sci-l"><div class="sci-n" style="width:75px"></div><div class="sci-a" style="background:rgba(96,165,250,.5)"></div></div><div class="sc-b badge-active"></div></div><div class="sc-item"><div class="sci-l"><div class="sci-n" style="width:90px"></div><div class="sci-a" style="background:rgba(52,211,153,.5)"></div></div><div class="sc-b badge-paid"></div></div><div class="sc-item"><div class="sci-l"><div class="sci-n" style="width:65px"></div><div class="sci-a" style="background:rgba(251,146,60,.5)"></div></div><div class="sc-b badge-mora"></div></div></div></div>
+      </div>
+      <div class="demo-card">
+        <div class="demo-topbar"><div class="demo-dot"></div><div class="demo-dot"></div><div class="demo-dot"></div><span class="demo-lbl">Cobranza</span></div>
+        <div class="demo-screen"><div class="s-credits"><div class="sc-item" style="border-color:rgba(52,211,153,.2)"><div class="sci-l"><div class="sci-n" style="width:60px"></div><div class="sci-a" style="background:rgba(52,211,153,.5);width:55px"></div></div><div class="sc-b" style="background:rgba(52,211,153,.15);border:1px solid rgba(52,211,153,.3);color:#34d399">✓ Cobrado</div></div><div class="sc-item"><div class="sci-l"><div class="sci-n"></div><div class="sci-a" style="background:rgba(96,165,250,.4)"></div></div><div class="sc-b badge-active"></div></div><div class="sc-item" style="border-color:rgba(251,146,60,.2)"><div class="sci-l"><div class="sci-n" style="width:80px"></div><div class="sci-a" style="background:rgba(251,146,60,.4)"></div></div><div class="sc-b badge-mora"></div></div></div></div>
+      </div>
+      <div class="demo-card">
+        <div class="demo-topbar"><div class="demo-dot"></div><div class="demo-dot"></div><div class="demo-dot"></div><span class="demo-lbl">Reportes</span></div>
+        <div class="demo-screen"><div class="s-dash"><div class="sd-row"><div class="sd-m"></div><div class="sd-m"></div><div class="sd-m"></div></div><div class="sd-c"><div class="sd-cb" style="height:55%;background:linear-gradient(180deg,rgba(59,130,246,.7),rgba(59,130,246,.2))"></div><div class="sd-cb" style="height:35%"></div><div class="sd-cb" style="height:78%"></div><div class="sd-cb" style="height:50%;background:linear-gradient(180deg,rgba(249,115,22,.6),rgba(249,115,22,.2))"></div><div class="sd-cb" style="height:65%"></div></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="benefits" id="benefits">
+  <div class="container">
+    <div class="reveal" style="text-align:center;max-width:560px;margin:0 auto">
+      <span class="sec-tag">Beneficios</span>
+      <h2 class="sec-title">¿Por qué Credify?</h2>
+    </div>
+    <div class="ben-grid">
+      <div class="ben-card reveal"><div class="ben-num">01</div><div><h3 class="ben-title">Ahorro de tiempo real</h3><p class="ben-desc">Eliminá horas de trabajo manual. El sistema calcula, registra y organiza automáticamente todo tu negocio.</p></div></div>
+      <div class="ben-card reveal rd1"><div class="ben-num">02</div><div><h3 class="ben-title">Cero errores humanos</h3><p class="ben-desc">Los cálculos de intereses, punitorios y planes de pago son exactos. Sin planillas ni fórmulas que se rompen.</p></div></div>
+      <div class="ben-card reveal"><div class="ben-num">03</div><div><h3 class="ben-title">Control total del negocio</h3><p class="ben-desc">Sabés en tiempo real cuánto tenés en cartera, quién te debe, cuándo cobrar y qué está en mora.</p></div></div>
+      <div class="ben-card reveal rd1"><div class="ben-num">04</div><div><h3 class="ben-title">Escalable con tu negocio</h3><p class="ben-desc">Funciona igual con 10 clientes que con 5.000. Crece con vos sin cambiar de sistema ni pagar más.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- AUTHORITY -->
+<section class="authority" id="authority">
+  <div class="container">
+    <div class="auth-inner reveal">
+      <img src="logo.jpg" alt="Credify" style="width:64px;height:64px;border-radius:16px;object-fit:cover;box-shadow:0 0 40px rgba(124,58,237,.4)"/>
+      <p class="auth-quote">"Desarrollado por FMCODE y utilizado en negocios reales. No es un prototipo — es un sistema en producción funcionando hoy."</p>
+      <div class="auth-by">
+        <div>
+          <p class="auth-by-name">FMCODE</p>
+          <p class="auth-by-role">Desarrollo de software a medida · Argentina</p>
+        </div>
+      </div>
+    </div>
+    <div class="auth-stats reveal">
+      <div style="text-align:center"><div class="auth-stat-n">+8</div><p class="auth-stat-l">Módulos completos</p></div>
+      <div style="text-align:center"><div class="auth-stat-n">100%</div><p class="auth-stat-l">En la nube</p></div>
+      <div style="text-align:center"><div class="auth-stat-n">24hs</div><p class="auth-stat-l">Puesta en marcha</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="container">
+    <div class="reveal" style="text-align:center;max-width:540px;margin:0 auto">
+      <span class="sec-tag">Precios</span>
+      <h2 class="sec-title">Inversión clara, sin sorpresas</h2>
+      <p class="sec-sub" style="margin:0 auto">Un precio justo por un sistema completo y listo para producción.</p>
+    </div>
+    <div class="price-grid">
+      <div class="price-card reveal">
+        <p class="price-plan-name">Básico</p>
+        <div class="price-amount">A consultar <small>/ año</small></div>
+        <p class="price-tagline">Para financieras que están dando el primer paso hacia la digitalización.</p>
+        <ul class="price-feats">
+          <li>Gestión de clientes y créditos</li>
+          <li>Plan de pagos automático</li>
+          <li>Registro de cobros y caja</li>
+          <li>Dashboard con métricas básicas</li>
+          <li>Soporte por email</li>
+        </ul>
+        <a href="https://wa.me/5491127056803?text=Quiero%20info%20del%20plan%20básico%20de%20Credify" target="_blank" class="price-btn-outline">Consultar precio →</a>
+      </div>
+      <div class="price-card hot reveal rd1">
+        <div class="price-hot-badge">⭐ MÁS COMPLETO</div>
+        <p class="price-plan-name">Pro</p>
+        <div class="price-amount">A consultar <small>/ año</small></div>
+        <p class="price-tagline">El sistema completo con todos los módulos + soporte mensual incluido.</p>
+        <ul class="price-feats">
+          <li>Todo el plan básico</li>
+          <li>Módulo de mora y CRM</li>
+          <li>6 reportes avanzados</li>
+          <li>Caja del día con cierres</li>
+          <li>Cancelación anticipada de créditos</li>
+          <li>Instalación personalizada</li>
+          <li>Soporte mensual incluido</li>
+        </ul>
+        <a href="https://wa.me/5491127056803?text=Quiero%20el%20plan%20Pro%20de%20Credify" target="_blank" class="price-btn-grad">Quiero este plan →</a>
+      </div>
+      <div class="price-card reveal rd2">
+        <p class="price-plan-name">Empresarial</p>
+        <div class="price-amount">A medida</div>
+        <p class="price-tagline">Para financieras con necesidades específicas o integraciones especiales.</p>
+        <ul class="price-feats">
+          <li>Todo el plan Pro</li>
+          <li>Módulos personalizados</li>
+          <li>Integración con APIs externas</li>
+          <li>Capacitación del equipo</li>
+          <li>Soporte prioritario 24/7</li>
+        </ul>
+        <a href="https://wa.me/5491127056803?text=Quiero%20un%20plan%20empresarial%20de%20Credify" target="_blank" class="price-btn-outline">Hablar con nosotros →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-final" id="contact">
+  <div class="container">
+    <div class="cta-inner reveal">
+      <span class="sec-tag" style="display:block;text-align:center">Empezá hoy</span>
+      <h2 class="sec-title">¿Listo para profesionalizar tu financiera?</h2>
+      <p class="sec-sub">Dejá de perder tiempo y dinero. Tu sistema está listo para arrancar en 24 horas.</p>
+      <div class="cta-btns">
+        <a href="https://wa.me/5491127056803?text=Quiero%20Credify!%20¿Cómo%20empezamos?" target="_blank" class="btn-grad" style="font-size:1rem;padding:1rem 2.5rem">
+          Quiero Credify →
+        </a>
+        <a href="https://wa.me/5491127056803?text=Hola!%20Quiero%20más%20info%20sobre%20Credify" target="_blank" class="btn-wa">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.93 0C5.354 0 0 5.354 0 11.93c0 2.098.547 4.12 1.588 5.89L.057 23.985l6.289-1.649A11.87 11.87 0 0011.93 23.86c6.576 0 11.93-5.354 11.93-11.93S18.506 0 11.93 0zm0 21.799a9.872 9.872 0 01-5.032-1.376l-.361-.214-3.733.979.996-3.648-.235-.375A9.836 9.836 0 012.13 11.93c0-5.406 4.394-9.8 9.8-9.8s9.8 4.394 9.8 9.8-4.394 9.869-9.8 9.869z"/></svg>
+          WhatsApp directo
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="logo.jpg" alt="Credify" style="width:28px;height:28px;border-radius:7px;object-fit:cover"/>
+      <span style="font-size:.95rem;font-weight:700;letter-spacing:-.02em;color:var(--white)">Credify <span style="color:var(--gray2);font-weight:400">by FMCODE</span></span>
+    </div>
+    <p class="footer-copy">© 2025 FMCODE. Todos los derechos reservados.</p>
+    <div class="footer-links">
+      <a href="#features">Funcionalidades</a>
+      <a href="#pricing">Precios</a>
+      <a href="#contact">Contacto</a>
+    </div>
+  </div>
+</footer>
+
+<!-- WA FLOAT -->
+<a href="https://wa.me/5491127056803?text=Hola!%20Vi%20Credify%20y%20me%20interesa" target="_blank" class="wa-float">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.93 0C5.354 0 0 5.354 0 11.93c0 2.098.547 4.12 1.588 5.89L.057 23.985l6.289-1.649A11.87 11.87 0 0011.93 23.86c6.576 0 11.93-5.354 11.93-11.93S18.506 0 11.93 0zm0 21.799a9.872 9.872 0 01-5.032-1.376l-.361-.214-3.733.979.996-3.648-.235-.375A9.836 9.836 0 012.13 11.93c0-5.406 4.394-9.8 9.8-9.8s9.8 4.394 9.8 9.8-4.394 9.869-9.8 9.869z"/></svg>
+</a>
+
+<script>
+// ── PARTICLES ──
+const canvas = document.getElementById('hero-canvas');
+const ctx = canvas.getContext('2d');
+let W, H, pts = [];
+function resize(){ W = canvas.width = canvas.offsetWidth; H = canvas.height = canvas.offsetHeight; }
+resize();
+window.addEventListener('resize', ()=>{ resize(); initPts(); });
+function initPts(){
+  pts = Array.from({length:100}, ()=>({
+    x:Math.random()*W, y:Math.random()*H,
+    vx:(Math.random()-.5)*.25, vy:(Math.random()-.5)*.25,
+    r:Math.random()*1.2+.3, a:Math.random()*.3+.05
+  }));
+}
+initPts();
+function animPts(){
+  ctx.clearRect(0,0,W,H);
+  for(let i=0;i<pts.length;i++){
+    for(let j=i+1;j<pts.length;j++){
+      const dx=pts[i].x-pts[j].x, dy=pts[i].y-pts[j].y;
+      const d=Math.sqrt(dx*dx+dy*dy);
+      if(d<120){
+        ctx.beginPath(); ctx.moveTo(pts[i].x,pts[i].y); ctx.lineTo(pts[j].x,pts[j].y);
+        ctx.strokeStyle=`rgba(124,58,237,${.1*(1-d/120)})`; ctx.lineWidth=.5; ctx.stroke();
+      }
+    }
+    const p=pts[i];
+    ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle=`rgba(180,180,255,${p.a})`; ctx.fill();
+    p.x+=p.vx; p.y+=p.vy;
+    if(p.x<0)p.x=W; if(p.x>W)p.x=0; if(p.y<0)p.y=H; if(p.y>H)p.y=0;
+  }
+  requestAnimationFrame(animPts);
+}
+animPts();
+
+// ── 3D DASHBOARD MOUSE ──
+const dbW = document.getElementById('dbWrapper');
+document.addEventListener('mousemove', e=>{
+  if(!dbW) return;
+  const rect = dbW.closest('.dashboard-3d').getBoundingClientRect();
+  const cx = rect.left + rect.width/2;
+  const cy = rect.top + rect.height/2;
+  const dx = (e.clientX - cx) / rect.width;
+  const dy = (e.clientY - cy) / rect.height;
+  const rotX = -dy * 8;
+  const rotY = dx * 10;
+  dbW.style.transform = `rotateX(${10+rotX}deg) rotateY(${-2+rotY}deg) scale(.96)`;
+});
+
+// ── NAV SCROLL ──
+window.addEventListener('scroll', ()=>{
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// ── REVEAL ──
+const reveals = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
+},{threshold:.08});
+reveals.forEach(el=>io.observe(el));
+
+// ── DEMO DUPLICATE ──
+const ds = document.getElementById('demoScroll');
+ds.innerHTML += ds.innerHTML;
+
+// ── LIVE DASHBOARD ANIMATION ──
+// Simulates: create client → generate credit → pay quota
+const steps = [
+  {m1:'249', m2:'$195.200', m3:'$4.2M', m4:'14'},
+  {m1:'249', m2:'$195.200', m3:'$4.3M', m4:'14'},
+  {m1:'250', m2:'$203.700', m3:'$4.3M', m4:'14'},
+  {m1:'250', m2:'$218.500', m3:'$4.3M', m4:'13'},
+  {m1:'251', m2:'$218.500', m3:'$4.4M', m4:'13'},
+];
+let stepIdx = 0;
+setInterval(()=>{
+  stepIdx = (stepIdx + 1) % steps.length;
+  const s = steps[stepIdx];
+  const m1 = document.getElementById('m1');
+  const m2 = document.getElementById('m2');
+  const m3 = document.getElementById('m3');
+  const m4 = document.getElementById('m4');
+  if(m1) m1.textContent = s.m1;
+  if(m2) m2.textContent = s.m2;
+  if(m3) m3.textContent = s.m3;
+  if(m4) m4.textContent = s.m4;
+
+  // Animate bars
+  const bars = document.querySelectorAll('#dbBars .db-bar');
+  bars.forEach(b=>{
+    const h = Math.round(30 + Math.random() * 60);
+    b.style.height = h + '%';
+  });
+}, 2800);
+</script>
+</body>
+</html>
